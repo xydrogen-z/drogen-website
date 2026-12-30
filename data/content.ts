@@ -50,9 +50,9 @@ export const releaseAssets: ReleaseAsset[] = [
   },
   {
     name: 'drogen-macos-arm64',
-    platform: 'macOS (Apple Silicon)',
-    note: 'Standalone native compiler binary',
-    url: `${releaseDownloadBase}/drogen-macos-arm64`
+    platform: 'macOS (build from source)',
+    note: 'Temporarily pending macOS CI runner; use brew install sbcl',
+    url: 'https://github.com/xydrogen-z/drogen#run-from-source-sbcl'
   },
   {
     name: 'drogen_rt.h',

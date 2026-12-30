@@ -118,7 +118,7 @@ drogen build examples/math_utils.drg --target wasm -o math.wasm`
             rel="noopener"
           >
             <span class="hero-dot" />
-            Drogen {{ releaseVersion }} released &middot; Linux, macOS &amp; Windows
+            Drogen {{ releaseVersion }} released &middot; Linux &amp; Windows binaries
           </a>
 
           <div class="hero-logo-wrap">
