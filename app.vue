@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import {
   diagError,
   diagOk,
@@ -7,6 +7,9 @@ import {
   examples,
   features,
   pipelineStages,
+  releaseAssets,
+  releaseUrl,
+  releaseVersion,
   stats
 } from '~/data/content'
 
@@ -17,8 +20,15 @@ const bannerUrl = `${base}drogen-banner.jpg`
 
 const activeStageId = ref('checker')
 const activeExampleId = ref('math')
+const activeInstallTab = ref<'windows' | 'unix' | 'downloads' | 'source'>('unix')
 const diagMode = ref<'ok' | 'error'>('error')
 const copiedKey = ref<string | null>(null)
+
+onMounted(() => {
+  if (typeof navigator !== 'undefined' && /Windows/i.test(navigator.userAgent)) {
+    activeInstallTab.value = 'windows'
+  }
+})
 
 const activeStage = computed(
   () => pipelineStages.find((s) => s.id === activeStageId.value) ?? pipelineStages[0]
@@ -40,16 +50,21 @@ async function copyText(key: string, text: string) {
   }
 }
 
+const unixInstallCmd =
+  'curl -fsSL https://raw.githubusercontent.com/xydrogen-z/drogen/main/scripts/install.sh | sh'
+const winScriptCmd =
+  'Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/xydrogen-z/drogen/main/scripts/install.ps1 -OutFile install.ps1\npowershell -ExecutionPolicy Bypass -File .\\install.ps1'
 const sourceQuickStart = `sbcl --non-interactive \\
   --eval '(require :asdf)' \\
   --eval '(push (truename ".") asdf:*central-registry*)' \\
   --eval '(asdf:load-system "drogen")' \\
   --eval '(asdf:test-system "drogen")'`
 
-const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scripts/build-cli.lisp
-./build/drogen check examples/math_utils.drg
-./build/drogen query examples/math_utils.drg --format json
-./build/drogen build examples/math_utils.drg --target wasm -o math.wasm`
+const cliQuickStart = `drogen version
+drogen run examples/math_utils.drg --fn square --args 5
+drogen check examples/math_utils.drg
+drogen query examples/math_utils.drg --format json
+drogen build examples/math_utils.drg --target wasm -o math.wasm`
 </script>
 
 <template>
@@ -74,11 +89,11 @@ const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scr
         <div class="nav-cta">
           <a
             class="btn btn-sm"
-            href="https://github.com/xydrogen-z/drogen/releases/tag/v0.1.0"
+            :href="releaseUrl"
             target="_blank"
             rel="noopener"
           >
-            v0.1.0
+            {{ releaseVersion }}
           </a>
           <a
             class="btn btn-primary btn-sm"
@@ -98,12 +113,12 @@ const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scr
         <div class="container">
           <a
             class="hero-badge"
-            href="https://github.com/xydrogen-z/drogen/releases/tag/v0.1.0"
+            :href="releaseUrl"
             target="_blank"
             rel="noopener"
           >
             <span class="hero-dot" />
-            Drogen v0.1.0 released &middot; Cleanroom AGPLv3
+            Drogen {{ releaseVersion }} released &middot; Linux &amp; Windows binaries
           </a>
 
           <div class="hero-logo-wrap">
@@ -143,7 +158,7 @@ const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scr
 
           <div class="cmd-pill">
             <span class="cmd-prompt">$</span>
-            <code>drogen build examples/math_utils.drg --target wasm -o math.wasm</code>
+            <code>drogen run examples/math_utils.drg --fn square --args 5</code>
             <button
               type="button"
               class="copy-btn"
@@ -151,7 +166,7 @@ const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scr
               @click="
                 copyText(
                   'hero',
-                  'drogen build examples/math_utils.drg --target wasm -o math.wasm'
+                  'drogen run examples/math_utils.drg --fn square --args 5'
                 )
               "
             >
@@ -330,23 +345,172 @@ const cliQuickStart = `DROGEN_OUT=build/drogen sbcl --non-interactive --load scr
         <div class="container">
           <div class="section-head">
             <div class="section-eyebrow">Quick Start</div>
-            <h2>Build, check, query, and emit in seconds.</h2>
+            <h2>Install once. Compile anywhere.</h2>
             <p>
-              Run from SBCL source with zero external Lisp dependencies, or dump a standalone
-              native CLI image.
+              Download prebuilt {{ releaseVersion }} binaries verified with SHA-256 checksums, or
+              build directly from SBCL source with zero external Lisp dependencies.
             </p>
           </div>
 
+          <div class="code-tabs" role="tablist" aria-label="Install methods">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeInstallTab === 'unix'"
+              class="tab-btn"
+              :class="{ active: activeInstallTab === 'unix' }"
+              @click="activeInstallTab = 'unix'"
+            >
+              Linux / macOS
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeInstallTab === 'windows'"
+              class="tab-btn"
+              :class="{ active: activeInstallTab === 'windows' }"
+              @click="activeInstallTab = 'windows'"
+            >
+              Windows
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeInstallTab === 'downloads'"
+              class="tab-btn"
+              :class="{ active: activeInstallTab === 'downloads' }"
+              @click="activeInstallTab = 'downloads'"
+            >
+              Direct Downloads
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeInstallTab === 'source'"
+              class="tab-btn"
+              :class="{ active: activeInstallTab === 'source' }"
+              @click="activeInstallTab = 'source'"
+            >
+              From Source (SBCL)
+            </button>
+          </div>
+
           <div class="qs-grid">
-            <div class="qs-card">
-              <h3>1. Run the test &amp; fuzz suite</h3>
-              <p>Requires SBCL with ASDF (built in). Runs 2,117+ checks including fuzzing.</p>
-              <pre><code>{{ sourceQuickStart }}</code></pre>
+            <div class="qs-card" role="tabpanel">
+              <template v-if="activeInstallTab === 'unix'">
+                <div class="qs-card-head">
+                  <h3>Install on Linux x64 or macOS arm64</h3>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    :class="{ copied: copiedKey === 'unix-install' }"
+                    @click="copyText('unix-install', unixInstallCmd)"
+                  >
+                    {{ copiedKey === 'unix-install' ? 'Copied' : 'Copy' }}
+                  </button>
+                </div>
+                <p>
+                  Verifies SHA-256 against <code>SHA256SUMS.txt</code> and installs
+                  <code>drogen</code> plus <code>drogen_rt.h</code> into <code>~/.local</code>.
+                  Set <code>DROGEN_VERSION={{ releaseVersion }}</code> to pin a release.
+                </p>
+                <pre><code>{{ unixInstallCmd }}</code></pre>
+              </template>
+
+              <template v-else-if="activeInstallTab === 'windows'">
+                <div class="qs-card-head">
+                  <h3>Install on Windows x64</h3>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    :class="{ copied: copiedKey === 'win-install' }"
+                    @click="copyText('win-install', winScriptCmd)"
+                  >
+                    {{ copiedKey === 'win-install' ? 'Copied' : 'Copy' }}
+                  </button>
+                </div>
+                <p>
+                  Downloads <code>drogen-windows-x64.exe</code> and <code>drogen_rt.h</code>,
+                  checks SHA-256, installs to <code>%LOCALAPPDATA%\drogen\bin</code>, and adds it
+                  to your User PATH. Prefer a manual download? Grab the executable directly:
+                </p>
+                <pre><code>{{ winScriptCmd }}</code></pre>
+                <div class="inline-download">
+                  <a
+                    class="btn btn-primary btn-sm"
+                    :href="releaseAssets[0].url"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    Download drogen-windows-x64.exe
+                  </a>
+                  <a
+                    class="btn btn-sm"
+                    :href="releaseAssets[3].url"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    drogen_rt.h
+                  </a>
+                </div>
+              </template>
+
+              <template v-else-if="activeInstallTab === 'downloads'">
+                <h3>{{ releaseVersion }} Release Assets</h3>
+                <p>
+                  Standalone binaries built in GitHub Actions with verifiable SHA-256 digests.
+                </p>
+                <div class="download-list">
+                  <a
+                    v-for="asset in releaseAssets"
+                    :key="asset.name"
+                    :href="asset.url"
+                    target="_blank"
+                    rel="noopener"
+                    class="download-row"
+                  >
+                    <div>
+                      <code>{{ asset.name }}</code>
+                      <span class="download-note">{{ asset.note }}</span>
+                    </div>
+                    <span class="download-platform">{{ asset.platform }}</span>
+                  </a>
+                </div>
+              </template>
+
+              <template v-else>
+                <div class="qs-card-head">
+                  <h3>Build &amp; test from SBCL source</h3>
+                  <button
+                    type="button"
+                    class="copy-btn"
+                    :class="{ copied: copiedKey === 'src-install' }"
+                    @click="copyText('src-install', sourceQuickStart)"
+                  >
+                    {{ copiedKey === 'src-install' ? 'Copied' : 'Copy' }}
+                  </button>
+                </div>
+                <p>Requires SBCL with built-in ASDF. Runs all 2,749 checks including fuzzing.</p>
+                <pre><code>{{ sourceQuickStart }}</code></pre>
+              </template>
             </div>
 
             <div class="qs-card">
-              <h3>2. Build &amp; drive the standalone CLI</h3>
-              <p>Compile modules to WebAssembly or C99, inspect AST hashes, or check diagnostics.</p>
+              <div class="qs-card-head">
+                <h3>Run, check, query &amp; emit</h3>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  :class="{ copied: copiedKey === 'cli-qs' }"
+                  @click="copyText('cli-qs', cliQuickStart)"
+                >
+                  {{ copiedKey === 'cli-qs' ? 'Copied' : 'Copy' }}
+                </button>
+              </div>
+              <p>
+                Optional tools: <code>node</code> to run emitted Wasm, and <code>gcc</code> or
+                <code>clang</code> to compile C99 output with <code>drogen_rt.h</code>.
+              </p>
               <pre><code>{{ cliQuickStart }}</code></pre>
             </div>
           </div>

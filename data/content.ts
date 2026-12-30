@@ -24,18 +24,67 @@ export interface DocLink {
   url: string
 }
 
+export interface ReleaseAsset {
+  name: string
+  platform: string
+  note: string
+  url: string
+}
+
+export const releaseVersion = 'v0.2.0'
+export const releaseUrl = `https://github.com/xydrogen-z/drogen/releases/tag/${releaseVersion}`
+export const releaseDownloadBase = `https://github.com/xydrogen-z/drogen/releases/download/${releaseVersion}`
+
+export const releaseAssets: ReleaseAsset[] = [
+  {
+    name: 'drogen-windows-x64.exe',
+    platform: 'Windows (x64)',
+    note: 'Standalone native compiler executable',
+    url: `${releaseDownloadBase}/drogen-windows-x64.exe`
+  },
+  {
+    name: 'drogen-linux-x64',
+    platform: 'Linux (x86_64)',
+    note: 'Standalone native compiler binary',
+    url: `${releaseDownloadBase}/drogen-linux-x64`
+  },
+  {
+    name: 'drogen-macos-arm64',
+    platform: 'macOS (build from source)',
+    note: 'Temporarily pending macOS CI runner; use brew install sbcl',
+    url: 'https://github.com/xydrogen-z/drogen#run-from-source-sbcl'
+  },
+  {
+    name: 'drogen_rt.h',
+    platform: 'All platforms',
+    note: 'Portable C99 runtime header (-I path)',
+    url: `${releaseDownloadBase}/drogen_rt.h`
+  },
+  {
+    name: 'SHA256SUMS.txt',
+    platform: 'All platforms',
+    note: 'SHA-256 checksums for every release asset',
+    url: `${releaseDownloadBase}/SHA256SUMS.txt`
+  }
+]
+
 export const stats = [
-  { value: 'v0.1.0', label: 'Tagged release on GitHub' },
-  { value: '42 / 42', label: 'Byte-identical SHA-256 artifacts' },
-  { value: '2,117+', label: 'Automated SBCL & fuzz checks' },
-  { value: '2 Targets', label: 'WebAssembly MVP & strict C99' }
+  { value: 'v0.2.0', label: 'Multi-OS release on GitHub' },
+  { value: '2,749', label: 'Automated SBCL & fuzz checks' },
+  { value: '871', label: 'Bit-exact Wasm vs C99 vectors' },
+  { value: '42 / 42', label: 'Byte-identical SHA-256 artifacts' }
 ]
 
 export const features = [
   {
     icon: '( )',
     title: 'Unambiguous Canonical Syntax',
-    desc: 'Prefix-only S-expressions with exact source spans, typed literals (42i32, 1.5f64), and zero read-time magic or precedence traps.'
+    desc: 'Prefix-only S-expressions with exact source spans, typed literals (42i32, 1.5f64), and multi-clause hygienic def-macro rules with JSON/sexp traces.'
+  },
+  {
+    icon: '{ }',
+    title: 'Structs, Arrays & Tagged Unions',
+    desc: 'Deterministic def-struct layouts, bounds-checked def-array indexing, and def-enum tagged unions with exhaustive match checking (DRG-E3005).'
   },
   {
     icon: '! ()',
@@ -48,19 +97,14 @@ export const features = [
     desc: 'Identical sources emit identical SHA-256 outputs across runs and directories, verified continuously in CI across wasm, wat, and c.'
   },
   {
-    icon: '{ }',
-    title: 'Machine-Readable Diagnostics',
-    desc: 'Stable error codes (DRG-E1xxx to E4xxx) serialized as JSON or S-expressions validated against a draft 2020-12 schema for repair loops.'
+    icon: 'opt',
+    title: 'Core IR Optimization & Diagnostics',
+    desc: 'Deterministic constant folding, branch folding, and dead pure temp elimination paired with draft 2020-12 JSON diagnostic envelopes.'
   },
   {
     icon: '-> C',
     title: 'Dual Cleanroom Backends',
-    desc: 'Zero-dependency WebAssembly MVP emitter (with WAT text) and portable C99 emitter backed by include/drogen_rt.h under -Wall -Wextra -Werror.'
-  },
-  {
-    icon: 'mem',
-    title: 'Full-Width Memory & Arena',
-    desc: 'Bounds-checked load/store across i32, u32, i64, u64, f32, f64, and u8 bytes plus a deterministic 8-byte-aligned arena bump allocator.'
+    desc: 'Zero-dependency WebAssembly MVP emitter (with WAT text) and strict portable C99 emitter with full-width memory and an 8-byte arena allocator.'
   }
 ]
 
@@ -83,7 +127,7 @@ export const pipelineStages: PipelineStage[] = [
     output: 'Expanded AST',
     guarantee: 'Hygienic marks',
     summary:
-      'Applies deterministic hygienic macro expansion with per-step scope marks and reproducible expansion traces via drogen expand --trace.'
+      'Applies deterministic multi-clause hygienic macro expansion with per-step scope marks and JSON or S-expression traces via drogen expand --trace.'
   },
   {
     id: 'lower',
@@ -113,7 +157,7 @@ export const pipelineStages: PipelineStage[] = [
     output: 'Typed IR / JSON',
     guarantee: 'Zero undeclared IO',
     summary:
-      'Statically enforces scalar types, conversion signatures, arity, loop/recur scope, memory safety, and capability gates before any backend executes.'
+      'Statically enforces scalar/struct/array/enum types, exhaustive match (DRG-E3005), conversion rules, loop/recur scope, and capability gates.'
   },
   {
     id: 'backends',
@@ -186,6 +230,31 @@ export const examples: CodeExample[] = [
     (i32.rem-s a b))
   (def-fn bool-combo ((a bool) (b bool)) -> bool ! (pure)
     (bool.and (bool.or a b) (bool.not (bool.and a b)))))`
+  },
+  {
+    id: 'enums',
+    label: 'enums_demo.drg',
+    file: 'examples/enums_demo.drg',
+    command: 'drogen build examples/enums_demo.drg --target wasm -o enums_demo.wasm',
+    description: 'Tagged-union enum layout and exhaustive match verified across 25 Wasm and 17 C99 assertions.',
+    code: `(ir-type shape
+  (enum (empty) (square i32) (rectwide i64))
+  (layout (size 16i32) (align 8i32)))
+
+(ir-fn shape-area
+  (params (which i32) (wide i32))
+  (ret i32)
+  (effects alloc)
+  (body
+    (let m i32 (arena-mark))
+    (let p i32 (alloc-bytes (enum-size shape)))
+    (match p shape
+      (empty _ (let r i32 0i32))
+      (square v (let r i32 (i32.add v 100i32)))
+      (rectwide q (let w2 i32 (i64.to-i32-wrap q))
+                  (let r i32 (i32.add w2 1000i32))))
+    (arena-reset m)
+    (return r)))`
   },
   {
     id: 'crc32',
