@@ -647,6 +647,66 @@ pre {
   font-size: 1.1rem;
 }
 
+.qs-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.qs-card-head h3 {
+  margin: 0;
+}
+
+.inline-download {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.download-list {
+  display: grid;
+  gap: 8px;
+}
+
+.download-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #070b17;
+  border: 1px solid var(--border);
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.download-row:hover {
+  border-color: var(--border-bright);
+  transform: translateY(-1px);
+}
+
+.download-row code {
+  display: block;
+  color: #bae6fd;
+  font-size: 0.82rem;
+}
+
+.download-note {
+  display: block;
+  color: var(--text-dim);
+  font-size: 0.76rem;
+}
+
+.download-platform {
+  color: var(--cyan);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .qs-card p {
   margin: 0 0 14px;
   font-size: 0.9rem;
