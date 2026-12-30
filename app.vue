@@ -62,9 +62,10 @@ const sourceQuickStart = `sbcl --non-interactive \\
 
 const cliQuickStart = `drogen version
 drogen run examples/math_utils.drg --fn square --args 5
-drogen check examples/math_utils.drg
+drogen test examples/tested_math.drg --target wasm
+drogen fix examples/bad.drg --apply
 drogen query examples/math_utils.drg --format json
-drogen build examples/math_utils.drg --target wasm -o math.wasm`
+drogen mcp`
 </script>
 
 <template>
@@ -490,7 +491,7 @@ drogen build examples/math_utils.drg --target wasm -o math.wasm`
                     {{ copiedKey === 'src-install' ? 'Copied' : 'Copy' }}
                   </button>
                 </div>
-                <p>Requires SBCL with built-in ASDF. Runs all 2,749 checks including fuzzing.</p>
+                <p>Requires SBCL with built-in ASDF. Runs all 4,472 checks including fuzzing.</p>
                 <pre><code>{{ sourceQuickStart }}</code></pre>
               </template>
             </div>
