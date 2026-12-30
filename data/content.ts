@@ -31,7 +31,7 @@ export interface ReleaseAsset {
   url: string
 }
 
-export const releaseVersion = 'v0.2.0'
+export const releaseVersion = 'v0.3.0'
 export const releaseUrl = `https://github.com/xydrogen-z/drogen/releases/tag/${releaseVersion}`
 export const releaseDownloadBase = `https://github.com/xydrogen-z/drogen/releases/download/${releaseVersion}`
 
@@ -51,7 +51,7 @@ export const releaseAssets: ReleaseAsset[] = [
   {
     name: 'drogen-macos-arm64',
     platform: 'macOS (build from source)',
-    note: 'Temporarily pending macOS CI runner; use brew install sbcl',
+    note: 'Built when GitHub macOS runner is available; brew install sbcl',
     url: 'https://github.com/xydrogen-z/drogen#run-from-source-sbcl'
   },
   {
@@ -69,42 +69,42 @@ export const releaseAssets: ReleaseAsset[] = [
 ]
 
 export const stats = [
-  { value: 'v0.2.0', label: 'Multi-OS release on GitHub' },
-  { value: '2,749', label: 'Automated SBCL & fuzz checks' },
+  { value: 'v0.3.0', label: 'Self-hosting stage-1/2 release' },
+  { value: '4,472', label: 'Automated SBCL & fuzz checks' },
   { value: '871', label: 'Bit-exact Wasm vs C99 vectors' },
-  { value: '42 / 42', label: 'Byte-identical SHA-256 artifacts' }
+  { value: '742', label: 'Self-host differential assertions' }
 ]
 
 export const features = [
   {
-    icon: '( )',
-    title: 'Unambiguous Canonical Syntax',
-    desc: 'Prefix-only S-expressions with exact source spans, typed literals (42i32, 1.5f64), and multi-clause hygienic def-macro rules with JSON/sexp traces.'
-  },
-  {
     icon: '{ }',
-    title: 'Structs, Arrays & Tagged Unions',
-    desc: 'Deterministic def-struct layouts, bounds-checked def-array indexing, and def-enum tagged unions with exhaustive match checking (DRG-E3005).'
+    title: 'Generics, Closures & Modules',
+    desc: 'Monomorphized parametric generics, explicit capture-list closures, first-class call-indirect, multi-module imports, structs, arrays, enums, and opt/res/try.'
   },
   {
     icon: '! ()',
-    title: 'Explicit Effects & Capabilities',
-    desc: 'Every function declares its exact capabilities (pure, alloc, io, panic). Undeclared side effects fail statically with DRG-E3004.'
+    title: 'Capabilities, Contracts & Budgets',
+    desc: 'Explicit pure/alloc/panic/io/ffi/fs/env effects (DRG-E3004), pre/post/invariant contracts, dynamic memory.grow (--max-mem), and deterministic --max-fuel metering.'
   },
   {
-    icon: '#sha',
-    title: 'Byte-Identical Determinism',
-    desc: 'Identical sources emit identical SHA-256 outputs across runs and directories, verified continuously in CI across wasm, wat, and c.'
+    icon: 'mcp',
+    title: 'Built for AI Agents & Tooling',
+    desc: 'Zero-dependency drogen mcp server (7 JSON-RPC tools), drogen fix --apply auto-repair, inline def-test runner, query AST hashes, and --emit-sourcemap backtraces.'
   },
   {
-    icon: 'opt',
-    title: 'Core IR Optimization & Diagnostics',
-    desc: 'Deterministic constant folding, branch folding, and dead pure temp elimination paired with draft 2020-12 JSON diagnostic envelopes.'
+    icon: 'sh',
+    title: 'Stage-1/2 Self-Hosted Pipeline',
+    desc: 'Pure Drogen selfhost/reader.drg, printer.drg, checker.drg, and wasm.drg match the SBCL bootstrap byte-for-byte across 742 differential assertions.'
+  },
+  {
+    icon: 'std',
+    title: 'Zero-Dependency Stdlib',
+    desc: 'Includes stdlib/core, math, str (UTF-8), collections (vec, ring-buffer, hash-map), and codecs (FNV-1a, SHA-256, JSON, S-exp), all verified on Wasm and C99.'
   },
   {
     icon: '-> C',
-    title: 'Dual Cleanroom Backends',
-    desc: 'Zero-dependency WebAssembly MVP emitter (with WAT text) and strict portable C99 emitter with full-width memory and an 8-byte arena allocator.'
+    title: 'Dual Cleanroom Backends & FFI',
+    desc: 'WebAssembly MVP + strict C99 emission with def-extern C ABI linking, content-addressed build cache, and byte-identical SHA-256 reproducibility.'
   }
 ]
 
