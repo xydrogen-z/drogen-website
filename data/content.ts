@@ -31,6 +31,14 @@ export interface ReleaseAsset {
   url: string
 }
 
+export interface RoadmapItem {
+  issue: string
+  title: string
+  url: string
+  summary: string
+  points: string[]
+}
+
 export const releaseVersion = 'v0.3.0'
 export const releaseUrl = `https://github.com/xydrogen-z/drogen/releases/tag/${releaseVersion}`
 export const releaseDownloadBase = `https://github.com/xydrogen-z/drogen/releases/download/${releaseVersion}`
@@ -328,6 +336,113 @@ export const diagError = `{
   ]
 }`
 
+// Everything below shipped on `main` AFTER the v0.3.0 tag. It is not part of the
+// v0.3.0 binaries hosted under releases/tag/v0.3.0.
+export const mainMerged: RoadmapItem[] = [
+  {
+    issue: '#194',
+    title: 'Standard library expansion',
+    url: 'https://github.com/xydrogen-z/drogen/issues/194',
+    summary:
+      'Six new zero-dependency stdlib modules, each verified on Wasm and C99.',
+    points: [
+      'stdlib/bitset.drg, stdlib/algo.drg (i32 sorting and search)',
+      'stdlib/heap.drg binary min-heap and stdlib/btree.drg ordered map',
+      'stdlib/bufio.drg buffered I/O and stdlib/regex.drg Thompson NFA matcher'
+    ]
+  },
+  {
+    issue: '#196',
+    title: 'Developer tooling',
+    url: 'https://github.com/xydrogen-z/drogen/issues/196',
+    summary:
+      'Three new subcommands that keep agent and human feedback loop deterministic.',
+    points: [
+      'drogen lint with DRG-W5001 and DRG-W5002 checks',
+      'drogen doc deterministic Markdown generator',
+      'drogen test --coverage deterministic JSON reports'
+    ]
+  },
+  {
+    issue: '#179',
+    title: 'Explicit defer scope cleanup',
+    url: 'https://github.com/xydrogen-z/drogen/issues/179',
+    summary:
+      'Lexical defer now runs LIFO cleanup on every return, try, and loop exit path.',
+    points: [
+      'LIFO ordering across nested scopes',
+      'Cleanup on normal return, try, and loop exits',
+      'Wasm and C99 parity tests for every exit path'
+    ]
+  },
+  {
+    issue: '#169',
+    title: 'Typed pointers',
+    url: 'https://github.com/xydrogen-z/drogen/issues/169',
+    summary:
+      'Flat linear-memory pointers with explicit null-safety instead of implicit casts.',
+    points: [
+      'ptr T and mut-ptr T types',
+      'opt null-safety instead of raw null',
+      'addr-of, ptr-read, and ptr-write primitives'
+    ]
+  }
+]
+
+export const mainInProgress: RoadmapItem[] = [
+  {
+    issue: '#171',
+    title: 'Allocators, Stage 1',
+    url: 'https://github.com/xydrogen-z/drogen/issues/171',
+    summary:
+      'Allocator interface (alloc, realloc, free) with pool, slab, and general purpose runtime.',
+    points: ['docs/ALLOCATORS.md spec plus Stage-1 runtime']
+  },
+  {
+    issue: '#178',
+    title: 'match wildcards, literals and when guards',
+    url: 'https://github.com/xydrogen-z/drogen/issues/178',
+    summary:
+      'Pattern matching gains wildcard and literal patterns plus when-guard MVP.',
+    points: ['docs/PATTERNS.md spec plus MVP implementation']
+  },
+  {
+    issue: '#181',
+    title: 'unsafe capability tag and blocks, Stage 1',
+    url: 'https://github.com/xydrogen-z/drogen/issues/181',
+    summary:
+      'Raw casts and unchecked operations must be requested explicitly through unsafe.',
+    points: ['docs/CAPABILITIES.md update plus Stage-1 blocks']
+  },
+  {
+    issue: '#183',
+    title: 'drogen bindgen, Stage 1',
+    url: 'https://github.com/xydrogen-z/drogen/issues/183',
+    summary:
+      'C99 header generator for foreign libraries, plus a Drogen library header exporter.',
+    points: ['docs/BINDGEN.md spec plus Stage-1 generator']
+  },
+  {
+    issue: '#189',
+    title: 'SSA optimizer scaffolding',
+    url: 'https://github.com/xydrogen-z/drogen/issues/189',
+    summary:
+      'Deterministic CFG and dominance analysis as the base for the SSA Core IR optimizer.',
+    points: ['docs/SSA_OPTIMIZER.md spec plus Stage-1 scaffolding']
+  },
+  {
+    issue: '#195',
+    title: 'drogen lsp MVP',
+    url: 'https://github.com/xydrogen-z/drogen/issues/195',
+    summary:
+      'Stdio JSON-RPC language server for editor and agent integration.',
+    points: ['docs/LSP.md spec plus MVP server']
+  }
+]
+
+export const mainSpecNote =
+  '26 normative specification documents merged for #169 to #195, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer.'
+
 export const docLinks: DocLink[] = [
   {
     path: 'docs/SPEC.md',
@@ -376,6 +491,12 @@ export const docLinks: DocLink[] = [
     title: 'Security & Supply Chain',
     desc: 'Zero-dependency cleanroom supply chain, Wasm vs C99 threat model, and reporting.',
     url: 'https://github.com/xydrogen-z/drogen/blob/main/SECURITY.md'
+  },
+  {
+    path: 'docs/ROADMAP.md',
+    title: 'Roadmap',
+    desc: 'Open post-v0.3.0 work: pointers, ownership, patterns, allocators, actors, and codegen.',
+    url: 'https://github.com/xydrogen-z/drogen/blob/main/docs/ROADMAP.md'
   },
   {
     path: 'docs/CLEANROOM.md',
