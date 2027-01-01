@@ -6,6 +6,9 @@ import {
   docLinks,
   examples,
   features,
+  mainInProgress,
+  mainMerged,
+  mainSpecNote,
   pipelineStages,
   releaseAssets,
   releaseUrl,
@@ -83,6 +86,7 @@ drogen mcp`
           <a href="#features">Features</a>
           <a href="#pipeline">Pipeline</a>
           <a href="#examples">Examples</a>
+          <a href="#roadmap">Roadmap</a>
           <a href="#quickstart">Quick start</a>
           <a href="#docs">Docs</a>
         </nav>
@@ -337,6 +341,88 @@ drogen mcp`
           >
             {{ activeExample.description }} &middot;
             <code>{{ activeExample.command }}</code>
+          </p>
+        </div>
+      </section>
+
+      <!-- Roadmap / post-release progress -->
+      <section id="roadmap" class="section">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-eyebrow">On main &middot; Post {{ releaseVersion }}</div>
+            <h2>What landed after {{ releaseVersion }}.</h2>
+            <p>
+              Work merged on <code>main</code> after the {{ releaseVersion }} tag. These features
+              ship in source builds and in the next tagged release, not in the
+              {{ releaseVersion }} binaries on the releases page.
+            </p>
+          </div>
+
+          <div class="roadmap-layout">
+            <div class="roadmap-column">
+              <h3 class="roadmap-heading">
+                <span class="roadmap-dot merged" aria-hidden="true" />
+                Merged on main
+              </h3>
+              <article v-for="item in mainMerged" :key="item.issue" class="roadmap-card">
+                <div class="roadmap-card-head">
+                  <a
+                    class="roadmap-issue"
+                    :href="item.url"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {{ item.issue }}
+                  </a>
+                  <span class="roadmap-badge merged">merged</span>
+                </div>
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.summary }}</p>
+                <ul>
+                  <li v-for="point in item.points" :key="point">{{ point }}</li>
+                </ul>
+              </article>
+            </div>
+
+            <div class="roadmap-column">
+              <h3 class="roadmap-heading">
+                <span class="roadmap-dot wip" aria-hidden="true" />
+                In progress on main
+              </h3>
+              <article
+                v-for="item in mainInProgress"
+                :key="item.issue"
+                class="roadmap-card"
+              >
+                <div class="roadmap-card-head">
+                  <a
+                    class="roadmap-issue"
+                    :href="item.url"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    {{ item.issue }}
+                  </a>
+                  <span class="roadmap-badge wip">stage 1 / MVP</span>
+                </div>
+                <h4>{{ item.title }}</h4>
+                <p>{{ item.summary }}</p>
+                <ul>
+                  <li v-for="point in item.points" :key="point">{{ point }}</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+
+          <p class="roadmap-note">
+            <strong>Design first:</strong> {{ mainSpecNote }}
+            <a
+              href="https://github.com/xydrogen-z/drogen/blob/main/docs/ROADMAP.md"
+              target="_blank"
+              rel="noopener"
+            >
+              Read docs/ROADMAP.md
+            </a>
           </p>
         </div>
       </section>
