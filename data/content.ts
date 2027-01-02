@@ -388,6 +388,18 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#173',
+    title: 'Traits and bounded generic parameters',
+    url: 'https://github.com/xydrogen-z/drogen/issues/173',
+    summary:
+      'Static def-trait and def-impl declarations with bounded generic parameters, orphan rules, and cross-module coherence.',
+    points: [
+      'Stage-1/2 traits pass with [t: Trait] bounds and zero runtime vtable overhead',
+      'Cross-module visibility, orphan rules, and overlapping-impl coherence (DRG-E3003, DRG-E3004)',
+      'docs/SPEC.md 4.12 and docs/TRAITS.md updated (PRs #257, #258)'
+    ]
+  },
+  {
     issue: '#175',
     title: 'Explicit associated functions',
     url: 'https://github.com/xydrogen-z/drogen/issues/175',
@@ -409,6 +421,18 @@ export const mainMerged: RoadmapItem[] = [
       'const-fn functions and (comptime expr) evaluation',
       '(static-assert cond msg) checks',
       'Deterministic fuel bound and DRG-E7001..E7004 diagnostics (PRs #213, #253)'
+    ]
+  },
+  {
+    issue: '#177',
+    title: 'Extended parametric generics',
+    url: 'https://github.com/xydrogen-z/drogen/issues/177',
+    summary:
+      'Parametric generics extended across enums, closures, traits, and multi-module imports with deterministic specialization.',
+    points: [
+      'Generic def-enum templates, nested instantiation mangling, and generic closures',
+      'Trait-generic integration and deduplicated cross-module generic exports/imports',
+      'DRG-E3011..E3015, DRG-E3017 diagnostics and docs updated (PR #262)'
     ]
   },
   {
@@ -436,6 +460,18 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#180',
+    title: 'Linear own/borrow move checking',
+    url: 'https://github.com/xydrogen-z/drogen/issues/180',
+    summary:
+      'Single-owner (own T) linear/affine move checking and static (borrow T)/(borrow-mut T) borrowing with zero runtime overhead.',
+    points: [
+      'Move tracking, affine reverse-order scope disposal, and exclusivity/escape checks',
+      'Preserved across generics, let, loop/recur, match, try, and LIFO defer',
+      'Zero-cost Wasm/C99 unwrapping with DRG-E3003/E3004 diagnostics (PR #260)'
+    ]
+  },
+  {
     issue: '#181',
     title: 'Explicit unsafe capability blocks',
     url: 'https://github.com/xydrogen-z/drogen/issues/181',
@@ -445,6 +481,18 @@ export const mainMerged: RoadmapItem[] = [
       'Explicit unsafe capability blocks around raw casts and unchecked indexing',
       'Static gating of unsafe operations',
       'DRG-E3004 diagnostics (PRs #220, #240, #249)'
+    ]
+  },
+  {
+    issue: '#182',
+    title: 'Extended def-extern FFI',
+    url: 'https://github.com/xydrogen-z/drogen/issues/182',
+    summary:
+      'Extended C ABI FFI for structs, typed/nullable pointers, slices, UTF-8 strings, and callback function pointers.',
+    points: [
+      'C-compatible struct passing with leading sret returns and { ptr, len } view descriptors',
+      'def-callback trampolines in C99 and Wasm __indirect_function_table export',
+      'RFC 3629 UTF-8 and C-string helpers in drogen_rt.h; DRG-E3002..E3004 (PR #261)'
     ]
   },
   {
@@ -469,6 +517,18 @@ export const mainMerged: RoadmapItem[] = [
       'CFG, dominance, and SSA construction',
       'Constant propagation, DCE, GVN/CSE, inlining, LICM, and UFE',
       '-O0, -O1, -O2, and -Os levels plus an -O0/-O2 benchmark (PRs #232, #242, #251, #252)'
+    ]
+  },
+  {
+    issue: '#190',
+    title: 'Bounds-check elimination and escape analysis',
+    url: 'https://github.com/xydrogen-z/drogen/issues/190',
+    summary:
+      'Interval-based bounds-check elimination, arena-to-stack escape promotion, and deterministic --opt-report JSON output.',
+    points: [
+      '64-bit interval range analysis eliding provably safe array accesses while preserving traps',
+      'Intraprocedural escape analysis promoting eligible alloc sites to stack-alloc at -O2/-Os',
+      'Deterministic --opt-report JSON output and docs/BCE_ESCAPE.md (PR #259)'
     ]
   },
   {
@@ -512,7 +572,7 @@ export const mainMerged: RoadmapItem[] = [
 export const mainInProgress: RoadmapItem[] = []
 
 export const mainSpecNote =
-  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 14 closed issues above, 14 open issues remain.'
+  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 19 closed issues above (Track A, Track C, and Track D 100% closed), 9 open issues remain.'
 
 export const docLinks: DocLink[] = [
   {
