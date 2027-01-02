@@ -352,9 +352,9 @@ drogen mcp`
             <div class="section-eyebrow">On main &middot; Post {{ releaseVersion }}</div>
             <h2>What landed after {{ releaseVersion }}.</h2>
             <p>
-              Work merged on <code>main</code> after the {{ releaseVersion }} tag: 19 issues
+              Work merged on <code>main</code> after the {{ releaseVersion }} tag: 23 issues
               closed (Track A, Track C, and Track D are 100% closed), 26/26 normative spec docs
-              merged, and 9 open issues remaining. These features ship in source builds and in
+              merged, and 5 open issues remaining. These features ship in source builds and in
               the next tagged release, not in the {{ releaseVersion }} binaries on the releases
               page.
             </p>

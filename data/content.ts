@@ -400,6 +400,18 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#174',
+    title: 'Dynamic trait objects and fat-pointer vtables',
+    url: 'https://github.com/xydrogen-z/drogen/issues/174',
+    summary:
+      'Runtime polymorphism via (dyn Trait) fat-pointer vtables with deterministic slot layout across Wasm and C99.',
+    points: [
+      '(dyn Trait) value type, to-dyn coercion, and dyn-call dispatch with 5 object-safety rules (DRG-E3003)',
+      'Sorted traits/vtables sections sharing the funcref table across Wasm and C99 with copy semantics',
+      'docs/DYN_TRAITS.md, docs/SPEC.md, and docs/DIAGNOSTICS.md updated (PR #263)'
+    ]
+  },
+  {
     issue: '#175',
     title: 'Explicit associated functions',
     url: 'https://github.com/xydrogen-z/drogen/issues/175',
@@ -508,6 +520,42 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#184',
+    title: 'Capability-gated fd and directory I/O',
+    url: 'https://github.com/xydrogen-z/drogen/issues/184',
+    summary:
+      'Capability-gated POSIX and Win32 file descriptor and directory I/O primitives keeping existing whole-file shims unchanged.',
+    points: [
+      '11 Core IR built-ins (fs-open..fs-remove) gated by fs/alloc with DRG-E3004/E4001/E7001',
+      '64-slot generational handle table and portable io-error mapping in drogen_rt.h',
+      'Canonical Wasm env.fs_* imports, strict C99 harness, and docs/FS_IO.md updated (PR #264)'
+    ]
+  },
+  {
+    issue: '#185',
+    title: 'Capability-gated TCP/UDP sockets and polling',
+    url: 'https://github.com/xydrogen-z/drogen/issues/185',
+    summary:
+      'Capability-gated TCP/UDP sockets and deterministic non-blocking polling behind the net effect (rank 8).',
+    points: [
+      '10 Core IR built-ins (tcp-listen..poll, sock-close) gated by net/alloc; DRG-E3004/E7001',
+      '32-slot handle table, DRG_ENABLE_NET gate, and POSIX/Winsock2 helpers in drogen_rt.h',
+      'Default-deny Wasm DRG-E4001 refusal, C99 loopback harness, and docs/NET_IO.md (PR #265)'
+    ]
+  },
+  {
+    issue: '#186',
+    title: 'Clocks, timers, process spawning, and signals',
+    url: 'https://github.com/xydrogen-z/drogen/issues/186',
+    summary:
+      'Capability-gated monotonic/wall clocks, timers, child processes, signals, and portable os-err mapping (clock rank 9, proc rank 10).',
+    points: [
+      '13 Core IR built-ins (clock-monotonic-ns..signal-unwatch) gated by clock/proc/alloc',
+      'DRG_ENABLE_OS POSIX/Win32 runtime in drogen_rt.h with no fork/shell and ordered exit cleanup',
+      'Default-deny Wasm DRG-E4001 refusal, C99 ON/OFF harness, and docs/OS_RUNTIME.md (PR #266)'
+    ]
+  },
+  {
     issue: '#189',
     title: 'Deterministic SSA Core IR optimizer',
     url: 'https://github.com/xydrogen-z/drogen/issues/189',
@@ -572,7 +620,7 @@ export const mainMerged: RoadmapItem[] = [
 export const mainInProgress: RoadmapItem[] = []
 
 export const mainSpecNote =
-  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 19 closed issues above (Track A, Track C, and Track D 100% closed), 9 open issues remain.'
+  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 23 closed issues above (Track A, Track C, and Track D 100% closed), 5 open issues remain.'
 
 export const docLinks: DocLink[] = [
   {
