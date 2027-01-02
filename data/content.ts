@@ -340,27 +340,51 @@ export const diagError = `{
 // v0.3.0 binaries hosted under releases/tag/v0.3.0.
 export const mainMerged: RoadmapItem[] = [
   {
-    issue: '#194',
-    title: 'Standard library expansion',
-    url: 'https://github.com/xydrogen-z/drogen/issues/194',
+    issue: '#169',
+    title: 'Typed pointers',
+    url: 'https://github.com/xydrogen-z/drogen/issues/169',
     summary:
-      'Six new zero-dependency stdlib modules, each verified on Wasm and C99.',
+      'Flat linear-memory pointers with explicit null-safety instead of implicit casts.',
     points: [
-      'stdlib/bitset.drg, stdlib/algo.drg (i32 sorting and search)',
-      'stdlib/heap.drg binary min-heap and stdlib/btree.drg ordered map',
-      'stdlib/bufio.drg buffered I/O and stdlib/regex.drg Thompson NFA matcher'
+      'ptr T and mut-ptr T types',
+      'opt null-safety instead of raw null',
+      'addr-of, ptr-read, and ptr-write primitives'
     ]
   },
   {
-    issue: '#196',
-    title: 'Developer tooling',
-    url: 'https://github.com/xydrogen-z/drogen/issues/196',
+    issue: '#171',
+    title: 'Allocator interface and pools',
+    url: 'https://github.com/xydrogen-z/drogen/issues/171',
     summary:
-      'Three new subcommands that keep agent and human feedback loop deterministic.',
+      'Allocator interface (alloc, realloc, free) with pool, slab, and general-purpose runtime implementations.',
     points: [
-      'drogen lint with DRG-W5001 and DRG-W5002 checks',
-      'drogen doc deterministic Markdown generator',
-      'drogen test --coverage deterministic JSON reports'
+      'Allocator interface with explicit alloc, realloc, and free contracts',
+      'Pool, slab, and general-purpose runtime implementations',
+      'Wasm and C99 CI harnesses (PRs #223, #237, #243)'
+    ]
+  },
+  {
+    issue: '#172',
+    title: 'Pointer arithmetic and slice sub-ranging',
+    url: 'https://github.com/xydrogen-z/drogen/issues/172',
+    summary:
+      'Element-scaled pointer arithmetic and slice sub-ranging with matching Wasm and C99 behavior.',
+    points: [
+      'Element-scaled pointer arithmetic',
+      'Slice sub-ranging',
+      'Wasm and C99 parity (PRs #229, #244, #250)'
+    ]
+  },
+  {
+    issue: '#176',
+    title: 'Compile-time evaluation',
+    url: 'https://github.com/xydrogen-z/drogen/issues/176',
+    summary:
+      'Compile-time evaluation via const-fn, (comptime expr), and (static-assert cond msg) with a deterministic fuel bound.',
+    points: [
+      'const-fn functions and (comptime expr) evaluation',
+      '(static-assert cond msg) checks',
+      'Deterministic fuel bound and DRG-E7001..E7004 diagnostics (PRs #213, #253)'
     ]
   },
   {
@@ -376,72 +400,96 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
-    issue: '#169',
-    title: 'Typed pointers',
-    url: 'https://github.com/xydrogen-z/drogen/issues/169',
+    issue: '#181',
+    title: 'Explicit unsafe capability blocks',
+    url: 'https://github.com/xydrogen-z/drogen/issues/181',
     summary:
-      'Flat linear-memory pointers with explicit null-safety instead of implicit casts.',
+      'Raw casts and unchecked indexing now require explicit unsafe blocks and are gated statically.',
     points: [
-      'ptr T and mut-ptr T types',
-      'opt null-safety instead of raw null',
-      'addr-of, ptr-read, and ptr-write primitives'
+      'Explicit unsafe capability blocks around raw casts and unchecked indexing',
+      'Static gating of unsafe operations',
+      'DRG-E3004 diagnostics (PRs #220, #240, #249)'
+    ]
+  },
+  {
+    issue: '#183',
+    title: 'drogen bindgen and C library export',
+    url: 'https://github.com/xydrogen-z/drogen/issues/183',
+    summary:
+      'C header generator for foreign libraries plus a drogen --target c-lib exporter, verified with C++ extern "C" code.',
+    points: [
+      'C header generation for foreign libraries',
+      'drogen build --target c-lib exporter',
+      'C++ extern "C" verification (PRs #222, #239, #246)'
+    ]
+  },
+  {
+    issue: '#189',
+    title: 'Deterministic SSA Core IR optimizer',
+    url: 'https://github.com/xydrogen-z/drogen/issues/189',
+    summary:
+      'SSA Core IR optimizer with CFG, dominance, and SSA passes plus constant propagation, DCE, GVN/CSE, inlining, LICM, and UFE.',
+    points: [
+      'CFG, dominance, and SSA construction',
+      'Constant propagation, DCE, GVN/CSE, inlining, LICM, and UFE',
+      '-O0, -O1, -O2, and -Os levels plus an -O0/-O2 benchmark (PRs #232, #242, #251, #252)'
+    ]
+  },
+  {
+    issue: '#194',
+    title: 'Standard library expansion',
+    url: 'https://github.com/xydrogen-z/drogen/issues/194',
+    summary:
+      'Six new zero-dependency stdlib modules, each verified on Wasm and C99.',
+    points: [
+      'stdlib/bitset.drg, stdlib/algo.drg (i32 sorting and search)',
+      'stdlib/heap.drg binary min-heap and stdlib/btree.drg ordered map',
+      'stdlib/bufio.drg buffered I/O and stdlib/regex.drg Thompson NFA matcher'
+    ]
+  },
+  {
+    issue: '#195',
+    title: 'drogen lsp language server',
+    url: 'https://github.com/xydrogen-z/drogen/issues/195',
+    summary:
+      'Stdio JSON-RPC language server with diagnostics, hover, definition, and document symbols, plus docs/LSP_SETUP.md.',
+    points: [
+      'Diagnostics, hover, definition, and document symbols',
+      'Stdio JSON-RPC server for editor and agent integration',
+      'docs/LSP_SETUP.md setup guide (PRs #216, #235, #247, #248)'
+    ]
+  },
+  {
+    issue: '#196',
+    title: 'Developer tooling',
+    url: 'https://github.com/xydrogen-z/drogen/issues/196',
+    summary:
+      'Three new subcommands that keep agent and human feedback loop deterministic.',
+    points: [
+      'drogen lint with DRG-W5001 and DRG-W5002 checks',
+      'drogen doc deterministic Markdown generator',
+      'drogen test --coverage deterministic JSON reports'
     ]
   }
 ]
 
 export const mainInProgress: RoadmapItem[] = [
   {
-    issue: '#171',
-    title: 'Allocators, Stage 1',
-    url: 'https://github.com/xydrogen-z/drogen/issues/171',
-    summary:
-      'Allocator interface (alloc, realloc, free) with pool, slab, and general purpose runtime.',
-    points: ['docs/ALLOCATORS.md spec plus Stage-1 runtime']
-  },
-  {
     issue: '#178',
-    title: 'match wildcards, literals and when guards',
+    title: 'Pattern matching, partial support',
     url: 'https://github.com/xydrogen-z/drogen/issues/178',
     summary:
-      'Pattern matching gains wildcard and literal patterns plus when-guard MVP.',
-    points: ['docs/PATTERNS.md spec plus MVP implementation']
-  },
-  {
-    issue: '#181',
-    title: 'unsafe capability tag and blocks, Stage 1',
-    url: 'https://github.com/xydrogen-z/drogen/issues/181',
-    summary:
-      'Raw casts and unchecked operations must be requested explicitly through unsafe.',
-    points: ['docs/CAPABILITIES.md update plus Stage-1 blocks']
-  },
-  {
-    issue: '#183',
-    title: 'drogen bindgen, Stage 1',
-    url: 'https://github.com/xydrogen-z/drogen/issues/183',
-    summary:
-      'C99 header generator for foreign libraries, plus a Drogen library header exporter.',
-    points: ['docs/BINDGEN.md spec plus Stage-1 generator']
-  },
-  {
-    issue: '#189',
-    title: 'SSA optimizer scaffolding',
-    url: 'https://github.com/xydrogen-z/drogen/issues/189',
-    summary:
-      'Deterministic CFG and dominance analysis as the base for the SSA Core IR optimizer.',
-    points: ['docs/SSA_OPTIMIZER.md spec plus Stage-1 scaffolding']
-  },
-  {
-    issue: '#195',
-    title: 'drogen lsp MVP',
-    url: 'https://github.com/xydrogen-z/drogen/issues/195',
-    summary:
-      'Stdio JSON-RPC language server for editor and agent integration.',
-    points: ['docs/LSP.md spec plus MVP server']
+      'Partial progress: pattern wildcards, literals, when guards, and nested enum/struct patterns are merged; opt/res/tuple patterns and DRG-E3010 remain pending.',
+    points: [
+      'Wildcard, literal, and when-guard patterns',
+      'Nested enum and struct patterns (PRs #241, #245)',
+      'opt/res/tuple patterns and DRG-E3010 still pending'
+    ]
   }
 ]
 
 export const mainSpecNote =
-  '26 normative specification documents merged for #169 to #195, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer.'
+  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 11 closed issues above, 17 open issues remain, and #178 is only partially complete.'
 
 export const docLinks: DocLink[] = [
   {
