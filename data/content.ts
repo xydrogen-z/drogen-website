@@ -352,6 +352,18 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#170',
+    title: 'Stack-allocated structs and fixed-size arrays',
+    url: 'https://github.com/xydrogen-z/drogen/issues/170',
+    summary:
+      'Stack-allocated structs and fixed-size arrays with value semantics; pure functions need no alloc effect.',
+    points: [
+      'Stack-allocated structs and fixed-size arrays with value semantics',
+      'Pure functions with zero alloc effect; Wasm shadow stack and C99 automatic frames',
+      'Strict C99 verified (PRs #210, #255)'
+    ]
+  },
+  {
     issue: '#171',
     title: 'Allocator interface and pools',
     url: 'https://github.com/xydrogen-z/drogen/issues/171',
@@ -376,6 +388,18 @@ export const mainMerged: RoadmapItem[] = [
     ]
   },
   {
+    issue: '#175',
+    title: 'Explicit associated functions',
+    url: 'https://github.com/xydrogen-z/drogen/issues/175',
+    summary:
+      'Explicit associated functions via impl blocks and qualified Type/method syntax, with DRG-E8001..E8005 diagnostics.',
+    points: [
+      'impl Type declarations with def-fn members, explicit self receivers, and Type/name exports',
+      'Qualified Type/method and mod/Type/method calls; selfhost reader sync of qualified names',
+      'DRG-E8001..E8005 diagnostics and docs/SPEC.md 4.11 (PRs #218, #254)'
+    ]
+  },
+  {
     issue: '#176',
     title: 'Compile-time evaluation',
     url: 'https://github.com/xydrogen-z/drogen/issues/176',
@@ -385,6 +409,18 @@ export const mainMerged: RoadmapItem[] = [
       'const-fn functions and (comptime expr) evaluation',
       '(static-assert cond msg) checks',
       'Deterministic fuel bound and DRG-E7001..E7004 diagnostics (PRs #213, #253)'
+    ]
+  },
+  {
+    issue: '#178',
+    title: 'Complete pattern matching',
+    url: 'https://github.com/xydrogen-z/drogen/issues/178',
+    summary:
+      'Complete pattern matching: wildcards, literals, when guards, and nested enum/struct/opt/res/tuple patterns.',
+    points: [
+      'Wildcards, literals, when guards, and nested enum/struct/opt/res/tuple patterns',
+      'Complete pattern matching with DRG-E3005 exhaustiveness and DRG-E3010 unreachable-arm detection',
+      'docs/SPEC.md 4.4 and Wasm/C99 parity tests (PRs #219, #241, #245, #256)'
     ]
   },
   {
@@ -473,23 +509,10 @@ export const mainMerged: RoadmapItem[] = [
   }
 ]
 
-export const mainInProgress: RoadmapItem[] = [
-  {
-    issue: '#178',
-    title: 'Pattern matching, partial support',
-    url: 'https://github.com/xydrogen-z/drogen/issues/178',
-    summary:
-      'Partial progress: pattern wildcards, literals, when guards, and nested enum/struct patterns are merged; opt/res/tuple patterns and DRG-E3010 remain pending.',
-    points: [
-      'Wildcard, literal, and when-guard patterns',
-      'Nested enum and struct patterns (PRs #241, #245)',
-      'opt/res/tuple patterns and DRG-E3010 still pending'
-    ]
-  }
-]
+export const mainInProgress: RoadmapItem[] = []
 
 export const mainSpecNote =
-  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 11 closed issues above, 17 open issues remain, and #178 is only partially complete.'
+  '26/26 normative specification documents merged for the issues above, covering pointers, ownership, patterns, allocators, unsafe, traits, generics, actors, threads, sockets, file I/O, OS runtime, debug info, native codegen, BCE/escape analysis, and the SSA optimizer. After the 14 closed issues above, 14 open issues remain.'
 
 export const docLinks: DocLink[] = [
   {
